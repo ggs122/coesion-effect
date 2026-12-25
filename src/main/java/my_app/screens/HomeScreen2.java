@@ -113,13 +113,17 @@ public class HomeScreen2 extends VBox {
 
         );
 
-//        menuCreateClient.setAccelerator(
-//                new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN)
-//        );
-//
-//        menuShowClients.setAccelerator(
-//                new KeyCodeCombination(KeyCode.L, KeyCombination.CONTROL_DOWN)
-//        );
+        menuCreateClient.setAccelerator(
+                new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN)
+        );
+
+        menuShowClients.setAccelerator(
+                new KeyCodeCombination(KeyCode.L, KeyCombination.CONTROL_DOWN)
+        );
+
+        menuDeletClient.setAccelerator(
+                new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN)
+        );
 
         menuSetClient.getItems().addAll(
                 menuSetClientCpf,
@@ -180,6 +184,7 @@ public class HomeScreen2 extends VBox {
     public void installAccelators(Scene scene) {
         KeyCombination createCombo = new KeyCodeCombination(KeyCode.C, KeyCombination.CONTROL_DOWN);
         KeyCombination listCombo = new KeyCodeCombination(KeyCode.L, KeyCombination.CONTROL_DOWN);
+        KeyCombination deletClient = new KeyCodeCombination(KeyCode.D, KeyCombination.CONTROL_DOWN);
 
         scene.getAccelerators().put(createCombo, () -> {
             openCreateClientScreen();
