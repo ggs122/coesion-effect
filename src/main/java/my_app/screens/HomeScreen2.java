@@ -8,7 +8,6 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import my_app.javainsider.client.ClientOrderControler;
@@ -52,7 +51,7 @@ public class HomeScreen2 extends VBox {
 
 
     FontIcon menuDeleteClientIkon = new FontIcon("fas-trash-alt");
-    Menu menuDeletClient = new Menu("Deletar", menuDeleteClientIkon);
+    MenuItem menuDeletClient = new MenuItem("Deletar", menuDeleteClientIkon);
 
 
     FontIcon menuPisicologistyIkon = new FontIcon("mdi2b-brain");
@@ -77,15 +76,18 @@ public class HomeScreen2 extends VBox {
     MenuBar menuBar = new MenuBar(menuClient, menuPisicologisty, menuAppoiment, menuCashRegister, menuExit);
 
     private final VBox contentArea = new VBox();
+    private final VBox contenteAreaDeleteClient = new VBox();
 
     private final VBox clientListScreen = new VBox();
+    private final VBox deleteClientScreen = new VBox();
 
     {
 
         menuBarAndAllMenus();
         VBox.setVgrow(contentArea, Priority.ALWAYS);
         VBox.setVgrow(clientListScreen, Priority.ALWAYS);
-        getChildren().addAll(contentArea, clientListScreen);
+        VBox.setVgrow(deleteClientScreen, Priority.ALWAYS);
+        getChildren().addAll(contentArea, clientListScreen, deleteClientScreen);
         setStyles();
         contentArea.setSpacing(20);
         clientListScreen.setSpacing(20);
@@ -153,6 +155,7 @@ public class HomeScreen2 extends VBox {
 
         menuCreateClient.setOnAction(ev -> openCreateClientScreen());
         menuShowClients.setOnAction(ev -> openClientList());
+        menuDeletClient.setOnAction(ev -> openDeleteClient());
 
     }
 
@@ -170,6 +173,7 @@ public class HomeScreen2 extends VBox {
         ScreenCreateClient createClientScreen = new ScreenCreateClient(clientOrderControler);
         contentArea.getChildren().setAll(createClientScreen);
         hideArea(clientListScreen);
+        hideArea(deleteClientScreen);
         showArea(contentArea);
     }
 
@@ -177,8 +181,18 @@ public class HomeScreen2 extends VBox {
         ScreenClientList screenClientList = new ScreenClientList(clientOrderControler);
         clientListScreen.getChildren().setAll(screenClientList);
         hideArea(contentArea);
+        hideArea(deleteClientScreen);
         showArea(clientListScreen);
 
+    }
+
+    public void openDeleteClient() {
+        ScreenDeleteClient screenDeleteClient = new ScreenDeleteClient(clientOrderControler);
+        deleteClientScreen.getChildren().setAll(screenDeleteClient);
+        hideArea(contenteAreaDeleteClient);
+        hideArea(contentArea);
+        hideArea(clientListScreen);
+        showArea(deleteClientScreen);
     }
 
     public void installAccelators(Scene scene) {
@@ -195,6 +209,10 @@ public class HomeScreen2 extends VBox {
            openClientList();
            clientListScreen.requestFocus();
         });
-    }
 
+        scene.getAccelerators().put(deletClient, () -> {
+            openDeleteClient();
+            deleteClientScreen.requestFocus();
+        });
+    }
 }
