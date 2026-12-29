@@ -17,8 +17,7 @@ public class ScreenDeleteClient extends VBox {
 
     Text deleteClient = new Text("DELETAR PACIENTE");
 
-    Text chooseCpfOrIDText = new Text("ESCOLHA ENTRE:");
-    Text chooseCpfOrIDText2 = new Text("deletar por CPF ou deletar por Identidade");
+    Text chooseCpfOrIDText = new Text("OU");
 
     FontIcon menuDeletByCpf = new FontIcon("fas-address-card");
     Button deleteByCpf = new Button("CPF", menuDeletByCpf);
@@ -40,7 +39,7 @@ public class ScreenDeleteClient extends VBox {
     Text textFormatByID = new Text("Formato permitido: 00.000.000-0");
     VBox vBoxDeleteByID = new VBox(IDOfThePacientText, textFieldIDOfThePacient, btnDeleteByID, textFormatByID);
 
-    HBox hBoxButtons = new HBox(deleteByCpf, deleteByID);
+    HBox hBoxButtons = new HBox(deleteByCpf, chooseCpfOrIDText ,deleteByID);
 
    public ScreenDeleteClient(ClientOrderControler clientOrderControler) {
        this.clientOrderControler = clientOrderControler;
