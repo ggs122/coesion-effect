@@ -17,11 +17,14 @@ public class ScreenDeleteClient extends VBox {
 
     Text deleteClient = new Text("DELETAR PACIENTE");
 
+    Text chooseCpfOrIDText = new Text("ESCOLHA ENTRE:");
+    Text chooseCpfOrIDText2 = new Text("deletar por CPF ou deletar por Identidade");
+
     FontIcon menuDeletByCpf = new FontIcon("fas-address-card");
-    Button deleteByCpf = new Button("Por CPF", menuDeletByCpf);
+    Button deleteByCpf = new Button("CPF", menuDeletByCpf);
 
     FontIcon menuDeletByID = new FontIcon("far-id-card");
-    Button deleteByID = new Button("Por identidade", menuDeletByID);
+    Button deleteByID = new Button("Identidade", menuDeletByID);
 
     Text cpfOfThePacient = new Text("CPF do paciente");
     TextField textFieldCpfOfThePacient = new TextField();
