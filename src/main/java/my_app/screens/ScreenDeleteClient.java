@@ -2,6 +2,7 @@ package my_app.screens;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -12,6 +13,8 @@ import my_app.javainsider.client.ClientOrderControler;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public class ScreenDeleteClient extends VBox {
+
+    private String currentMode = "NONE";
 
     ClientOrderControler clientOrderControler;
 
@@ -56,8 +59,14 @@ public class ScreenDeleteClient extends VBox {
     private void setup() {
         hBoxButtons.setSpacing(20);
         hBoxButtons.setAlignment(Pos.CENTER);
-        hideArea(vBoxDeleteByCpf);
-        hideArea(vBoxDeleteByID);
+//        hideArea(vBoxDeleteByCpf);
+//        hideArea(vBoxDeleteByID);
+        resetSelection();
+    }
+
+    private void resetSelection() {
+       currentMode = "NONE";
+       applyMode(currentMode);
     }
 
     private void setupVBoxDeleteByCpfAndVBoxDeleteByID() {
@@ -104,47 +113,66 @@ public class ScreenDeleteClient extends VBox {
     }
 
     private void styleBtnDeleteCpfOrID() {
-       btnDeleteByCpf.setStyle("""
-               -fx-background-color: red;
-                       -fx-text-fill: white;
-                       -fx-font-weight: bold;
-                       -fx-background-radius: 6;
-                       -fx-padding: 8 16 8 16;
-                       -fx-cursor: hand;
-               """);
+//       btnDeleteByCpf.setStyle("""
+//               -fx-background-color: red;
+//                       -fx-text-fill: white;
+//                       -fx-font-weight: bold;
+//                       -fx-background-radius: 6;
+//                       -fx-padding: 8 16 8 16;
+//                       -fx-cursor: hand;
+//               """);
+//
+//       btnDeleteByID.setStyle("""
+//               -fx-background-color: red;
+//                       -fx-text-fill: white;
+//                       -fx-font-weight: bold;
+//                       -fx-background-radius: 6;
+//                       -fx-padding: 8 16 8 16;
+//                       -fx-cursor: hand;
+//               """);
+//
+//       cpfOfThePacient.setStyle("""
+//               -fx-font-weight: bold;
+//               -fx-font-size: 15px;
+//               """);
+//       IDOfThePacientText.setStyle("""
+//               -fx-font-weight: bold;
+//               -fx-font-size: 15px;
+//               """);
+//
+//       textFormatByCpf.setStyle("""
+//               -fx-font-weight: bold;
+//               """);
+//
+//       textFormatByID.setStyle("""
+//               -fx-font-weight: bold;
+//               """);
 
-       btnDeleteByID.setStyle("""
-               -fx-background-color: red;
-                       -fx-text-fill: white;
-                       -fx-font-weight: bold;
-                       -fx-background-radius: 6;
-                       -fx-padding: 8 16 8 16;
-                       -fx-cursor: hand;
-               """);
+        String deleteStyle = """
+                -fx-background-color: red;
+                                -fx-text-fill: white;
+                                -fx-font-weight: bold;
+                                -fx-background-radius: 6;
+                                -fx-padding: 8 16 8 16;
+                                -fx-cursor: hand;
+                
+                """;
 
-       cpfOfThePacient.setStyle("""
-               -fx-font-weight: bold;
-               -fx-font-size: 15px;
-               """);
-       IDOfThePacientText.setStyle("""
-               -fx-font-weight: bold;
-               -fx-font-size: 15px;
-               """);
+        btnDeleteByCpf.setStyle(deleteStyle);
+        btnDeleteByID.setStyle(deleteStyle);
 
-       textFormatByCpf.setStyle("""
-               -fx-font-weight: bold;
-               """);
-
-       textFormatByID.setStyle("""
-               -fx-font-weight: bold;
-               """);
-
+        cpfOfThePacient.setStyle("-fx-font-weight: bold; -fx-font-size: 15px;");
+        IDOfThePacientText.setStyle("-fx-font-weight: bold; -fx-font-size: 15px;");
+        textFormatByCpf.setStyle("-fx-font-weight: bold;");
+        textFormatByID.setStyle("-fx-font-weight: bold;");
     }
 
     private VBox openBtnDeleteByCpf() {
        deleteByCpf.setOnAction(ev -> {
-           showArea(vBoxDeleteByCpf);
-           hideArea(vBoxDeleteByID);
+//           showArea(vBoxDeleteByCpf);
+//           hideArea(vBoxDeleteByID);
+           currentMode = "CPF";
+           applyMode(currentMode);
        });
 
        return vBoxDeleteByCpf;
@@ -152,20 +180,49 @@ public class ScreenDeleteClient extends VBox {
 
     private VBox openBtnDeleteByID() {
        deleteByID.setOnAction(ev -> {
-           showArea(vBoxDeleteByID);
-           hideArea(vBoxDeleteByCpf);
+//           showArea(vBoxDeleteByID);
+//           hideArea(vBoxDeleteByCpf);
+           currentMode = "ID";
+           applyMode(currentMode);
        });
 
        return vBoxDeleteByID;
     }
 
-    private void showArea(VBox area) {
-        area.setVisible(true);
-        area.setManaged(true);
+    private void applyMode(String mode) {
+        if ("CPF".equals(mode)) {
+            setNodeVisible(deleteByCpf, true);
+            setNodeVisible(chooseCpfOrIDText, false);
+            setNodeVisible(deleteByID, false);
+            setNodeVisible(vBoxDeleteByCpf, true);
+            setNodeVisible(vBoxDeleteByID, false);
+        } else if ("ID".equals(mode)) {
+            setNodeVisible(deleteByCpf, false);
+            setNodeVisible(chooseCpfOrIDText, false);
+            setNodeVisible(deleteByID, true);
+            setNodeVisible(vBoxDeleteByCpf, false);
+            setNodeVisible(vBoxDeleteByID, true);
+        } else {
+            setNodeVisible(deleteByCpf, true);
+            setNodeVisible(chooseCpfOrIDText, true);
+            setNodeVisible(deleteByID, true);
+            setNodeVisible(vBoxDeleteByCpf, false);
+            setNodeVisible(vBoxDeleteByID, false);
+        }
     }
 
-    private void hideArea(VBox area) {
-        area.setVisible(false);
-        area.setManaged(false);
+//    private void showArea(VBox area) {
+//        area.setVisible(true);
+//        area.setManaged(true);
+//    }
+//
+//    private void hideArea(VBox area) {
+//        area.setVisible(false);
+//        area.setManaged(false);
+//    }
+
+    private void setNodeVisible(Node node, boolean visible) {
+       node.setVisible(visible);
+       node.setManaged(visible);
     }
 }

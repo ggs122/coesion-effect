@@ -64,6 +64,7 @@ public class ClientOrderControler {
     }
 
     public void orderControllerClientSetDeleteClient(String clientCpf) {
+
         client.deleteClient(clientCpf);
     }
 
