@@ -62,6 +62,15 @@ public class ScreenDeleteClient extends VBox {
 //        hideArea(vBoxDeleteByCpf);
 //        hideArea(vBoxDeleteByID);
         resetSelection();
+        btnDeleteByCpf.setOnAction(ev -> {
+           String typedCpfImput = textFieldCpfOfThePacient.getText();
+           clientOrderControler.orderControllerClientSetDeleteClient(typedCpfImput);
+        });
+
+        btnDeleteByID.setOnAction(ev -> {
+           String typedIDImput = textFieldIDOfThePacient.getText();
+
+        });
     }
 
     private void resetSelection() {
